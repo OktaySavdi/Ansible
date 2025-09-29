@@ -151,21 +151,22 @@ payload=$(jq -n \
 echo "Payload: $payload"
       
 # Execute curl with the fixed payload
-curl -f -k -H 'Content-Type: application/json' \
+curl -f -k -w "%{http_code}" -o curl_out.json \
+     -H 'Content-Type: application/json' \
      -XPOST \
      -d "$payload" \
      --user "myuser:mypassword" \
      https://myansible-srv/api/controller/v2/job_templates/308/launch/
 
-curl -f -k -H 'Content-Type: application/json' -XPOST \
+curl -f -k -w "%{http_code}" -o curl_out.json -H 'Content-Type: application/json' -XPOST \
 -d '{"extra_vars": "{\"user\": \"oktay\", \"lastname\": \"savdi\", \"country\": \"tr\" }"}' \
 --user myuser:mypassword https://myansible-srv/api/controller/v2/job_templates/{{template_id}}/launch/
 
-curl -f -k -H 'Content-Type: application/json' -XPOST \
+curl -f -k -w "%{http_code}" -o curl_out.json -H 'Content-Type: application/json' -XPOST \
 -d '{"extra_vars": "{\"user\": \"oktay\", \"lastname\": \"savdi\", \"country\": \"tr\" }"}' \
 --user myuser:mypassword https://myansible-srv/api/v2/job_templates/{{template_id}}/launch/
 
-curl -f -k -H 'Content-Type: application/json' -XPOST \
+curl -f -k -w "%{http_code}" -o curl_out.json -H 'Content-Type: application/json' -XPOST \
 -d '{"extra_vars": "{\"user\": \"oktay\", \"lastname\": \"savdi\", \"country\": \"tr\" }"}' \
 --user myuser:mypassword https://myansible-srv/api/v2/job_templates/93/launch/
 ```

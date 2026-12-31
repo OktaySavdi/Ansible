@@ -96,3 +96,11 @@ without Stunnel
     systemctl status stunnel
     systemctl status redis_6101
     systemctl status redis_6102
+
+## TLS private key
+
+The private key is not stored in this repository. Before running the playbook, put your own `redis-server.key` and matching `redis-server.crt` into `roles/redis_install/files/`.
+A self-signed pair can be generated with:
+
+    openssl req -x509 -nodes -days 3650 -newkey rsa:2048 -keyout redis-server.key -out redis-server.crt
+

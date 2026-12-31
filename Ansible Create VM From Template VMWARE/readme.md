@@ -7,7 +7,7 @@ Playbook and role to deploy multiple vSphere virtual machines from a template us
 
 **Requirements**
 
- - Python (python27) 
+ - Python 3
  - Ansible (≥ 2.8.5)
  - PyVmomi
  
@@ -29,7 +29,6 @@ Edit the main.yml file to define the vcenter info
 
 ## Install PreRequest For VmWare
 
-    #yum install -y python27-python-pip
     yum install -y python36 python36-devel python36-setuptools
     easy_install-3.6 pip
     which pip3
@@ -42,7 +41,7 @@ Edit the main.yml file to define the vcenter info
 
 if it gets error
 
-    ansible-playbook vm.yml -e 'ansible_python_interpreter=/opt/rh/python27/root/usr/bin/python2'
+    ansible-playbook vm.yml -e 'ansible_python_interpreter=/usr/bin/python3'
 
 ## Result
 ![image](https://user-images.githubusercontent.com/3519706/67881283-4597a680-fb51-11e9-891b-3f068edc06b0.png)

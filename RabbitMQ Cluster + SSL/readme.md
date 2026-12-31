@@ -107,3 +107,8 @@ without SSL
 ## Service Status
 
     systemctl status rabbitmq-server
+
+## TLS private key
+
+The private key is not stored in this repository. Before running the playbook, put your own `cacert.pem`, `cert.pem` and `key.pem` into `roles/rbtmq_install/files/`.
+The certificate must be signed by the CA in `cacert.pem` and match the key.

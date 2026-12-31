@@ -1,0 +1,4 @@
+# Private keys must never be committed
+*.key
+key.pem
+*-key.pem
